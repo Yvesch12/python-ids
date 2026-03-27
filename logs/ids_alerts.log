@@ -1,0 +1,21 @@
+2026-03-27 15:02:17 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:11:01 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:11:50 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:17:59 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:22:50 | HIGH   | SYN scan detected from 192.168.10.241
+2026-03-27 15:22:50 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:36:39 | MEDIUM | Suspicious port 5555 (ADB / Malware) from 192.168.10.241
+2026-03-27 15:36:39 | MEDIUM | Suspicious port 4444 (Metasploit Shell) from 192.168.10.241
+2026-03-27 15:36:39 | MEDIUM | Suspicious port 1337 (Backdoor) from 192.168.10.241
+2026-03-27 15:49:01 | HIGH   | SSH brute force detected from 192.168.10.241
+2026-03-27 15:55:44 | MEDIUM | Suspicious port 5555 (ADB / Malware) from 192.168.10.241
+2026-03-27 15:55:44 | MEDIUM | Suspicious port 4444 (Metasploit Shell) from 192.168.10.241
+2026-03-27 15:55:44 | MEDIUM | Suspicious port 1337 (Backdoor) from 192.168.10.241
+2026-03-27 15:56:08 | MEDIUM | Slow stealth scan from 192.168.10.241
+2026-03-27 15:56:09 | HIGH   | SYN scan detected from 192.168.10.241
+2026-03-27 15:56:09 | HIGH   | Fast port scan from 192.168.10.241
+2026-03-27 15:58:42 | HIGH   | SSH brute force detected from 192.168.10.241
+2026-03-27 16:17:53 | MEDIUM | Suspicious port 4444 (Metasploit Shell) from 192.168.10.241
+2026-03-27 16:19:05 | MEDIUM | Suspicious port 5555 (ADB / Malware) from 192.168.10.241
+2026-03-27 16:19:05 | MEDIUM | Suspicious port 4444 (Metasploit Shell) from 192.168.10.241
+2026-03-27 16:19:05 | MEDIUM | Suspicious port 1337 (Backdoor) from 192.168.10.241

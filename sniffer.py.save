@@ -1,0 +1,77 @@
+from scapy.all import sniff, IP, TCP
+from datetime import datetime
+import time
+
+connection_tracker = {}
+
+TARGET_IP = "192.168.10.130"
+KALI_IP = "192.168.10.241"
+
+FAST_WINDOW = 5
+FAST_THRESHOLD = 10
+
+SLOW_WINDOW = 60
+SLOW_THRESHOLD = 15
+
+def get_service_name(port):
+    common_ports = {
+        80: "HTTP",
+        443: "HTTPS",
+        22: "SSH",
+        53: "DNS",
+        135: "MSRPC",
+        139: "NetBIOS-SSN",
+        445: "SMB",
+    }
+    return common_ports.get(port, "Unknown")
+
+def packet_callback(packet):
+    if not packet.haslayer(IP) or not packet.haslayer(TCP):
+        return
+
+    ip = packet[IP]
+    tcp = packet[TCP]
+    timestamp = datetime.now().strftime("%H:%M:%S")
+
+    src = ip.src
+    dst = ip.dst
+    dst_port = tcp.dport
+
+    if {src, dst} != {KALI_IP, TARGET_IP}:
+        return
+
+    if dst == TARGET_IP:
+
+        current_time = time.time()
+
+        if src not in connection_tracker:
+            connection_tracker[src] = []
+
+        connection_tracker[src].append((dst_port, current_time))
+
+        # keep only last 60 seconds
+        connection_tracker[src] = [
+            (p, t) for (p, t) in connection_tracker[src]
+            if current_time - t <= SLOW_WINDOW
+        ]
+
+        # fast detection (last 5 sec)
+        fast_ports = set(
+            p for (p, t) in connection_tracker[src]
+            if current_time - t <= FAST_WINDOW
+        )
+
+        # slow detection (last 60 sec)
+        slow_ports = set(p for (p, _) in connection_tracker[src])
+
+        print(f"[{timestamp}] [TCP] {src}:{tcp.sport} -> {dst}:{dst_port} ({get_service_name(dst_port)})")
+
+        if len(fast_ports) > FAST_THRESHOLD:
+	    if src not in alerted_fast:
+		print(f"
+        elif len(slow_ports) > SLOW_THRESHOLD:
+            print(f"⚠️ MEDIUM ALERT: Slow stealth scan from {src}")
+
+print("Listening for scan traffic...")
+
+sniff(iface="eth0", prn=packet_callback, store=False)

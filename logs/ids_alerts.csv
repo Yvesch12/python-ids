@@ -1,0 +1,4 @@
+timestamp,severity,source_ip,message
+2026-03-27T16:19:05.512069,MEDIUM,192.168.10.241,Suspicious port 5555 (ADB / Malware) from 192.168.10.241
+2026-03-27T16:19:05.513358,MEDIUM,192.168.10.241,Suspicious port 4444 (Metasploit Shell) from 192.168.10.241
+2026-03-27T16:19:05.513851,MEDIUM,192.168.10.241,Suspicious port 1337 (Backdoor) from 192.168.10.241

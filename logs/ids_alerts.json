@@ -1,0 +1,3 @@
+{"timestamp": "2026-03-27T16:19:05.512069", "severity": "MEDIUM", "source_ip": "192.168.10.241", "message": "Suspicious port 5555 (ADB / Malware) from 192.168.10.241"}
+{"timestamp": "2026-03-27T16:19:05.513358", "severity": "MEDIUM", "source_ip": "192.168.10.241", "message": "Suspicious port 4444 (Metasploit Shell) from 192.168.10.241"}
+{"timestamp": "2026-03-27T16:19:05.513851", "severity": "MEDIUM", "source_ip": "192.168.10.241", "message": "Suspicious port 1337 (Backdoor) from 192.168.10.241"}
